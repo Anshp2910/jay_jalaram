@@ -117,9 +117,9 @@ export default function LoginForm() {
             </ul>
 
             <div className="auth-brand-foot">
-              <span>Ahmedabad</span>
+              <span>SURAT</span>
               <span className="auth-brand-divider" aria-hidden="true">·</span>
-              <span>Since 1998</span>
+              <span>SINCE 2026</span>
             </div>
           </div>
         </aside>
