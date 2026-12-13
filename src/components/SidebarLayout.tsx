@@ -101,7 +101,7 @@ export default function SidebarLayout({
     <div className="app-layout">
       <aside className={`sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
-          <div className="sidebar-logo" aria-hidden="true">JJ</div>
+          <img className="sidebar-logo" src="/logo.png" alt="Jay Jalaram Rentals logo" />
           <div className="sidebar-brand-text">
             <div>Jay Jalaram</div>
             <div className="sidebar-brand-sub">Rentals</div>
@@ -220,7 +220,7 @@ export default function SidebarLayout({
               <span className="hide-xs">New Rental</span>
             </button>
             <div className="header-user">
-              <div className="header-avatar" aria-hidden="true">JJ</div>
+              <img className="header-avatar" src="/logo.png" alt="Jay Jalaram Rentals admin profile" />
               <div className="header-user-info">
                 <span className="header-user-name">Jay Jalaram Admin</span>
                 <span className="header-user-role">Principal Manager</span>

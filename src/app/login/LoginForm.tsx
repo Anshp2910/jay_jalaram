@@ -76,7 +76,7 @@ export default function LoginForm() {
         <aside className="auth-brand" aria-hidden="true">
           <div className="auth-brand-content">
             <div className="auth-brand-mark">
-              <span className="brand-monogram">JJ</span>
+              <img src="/logo.png" alt="Jay Jalaram Rentals logo" className="auth-brand-image" />
             </div>
             <h2 className="auth-brand-title">
               Jay Jalaram
@@ -127,7 +127,7 @@ export default function LoginForm() {
         {/* Sign-in panel */}
         <section className="auth-panel" aria-labelledby="signin-heading">
           <div className="auth-logo" aria-hidden="true">
-            <span className="brand-monogram">JJ</span>
+            <img src="/logo.png" alt="Jay Jalaram Rentals logo" className="auth-brand-image" />
           </div>
           <h1 id="signin-heading" className="auth-title">Welcome back</h1>
           <p className="auth-subtitle">

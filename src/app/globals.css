@@ -5143,6 +5143,13 @@ p { text-wrap: pretty; }
   line-height: 1;
 }
 
+.auth-brand-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
 .auth-brand-title {
   font-family: var(--font-display);
   font-weight: 700;
@@ -5286,6 +5293,13 @@ p { text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   margin-bottom: 1.5rem;
+}
+
+.auth-logo img.auth-brand-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .auth-title {
