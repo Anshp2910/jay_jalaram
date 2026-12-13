@@ -7,10 +7,9 @@ import type { RentalOrder } from '../types';
 
 const BUSINESS = {
   name: 'Jay Jalaram Rentals',
-  tagline: 'Dish, Bowl & Serving Thali Rental Services',
-  address: 'Godown No. 4, Transport Nagar, Meerut, Uttar Pradesh 250002',
-  phone: '+91 98765 00000',
-  gstin: '09ABCDE1234F1Z5',
+  tagline: 'Dish & Bowl  Rental Services',
+  address: '366, Karishma Street, Magdalla , Surat 395007',
+  phone: '+91 8490016644,+91 9879272509',
 };
 
 // HTML entities built from char codes so the source stays ASCII-clean
@@ -141,7 +140,7 @@ export function buildInvoiceHtml(order: RentalOrder): string {
     </div>
   </div>
   <div class="foot">
-    <span>${BUSINESS.name} · ${BUSINESS.address} · ${BUSINESS.phone} · GSTIN: ${BUSINESS.gstin}</span>
+    <span>${BUSINESS.name} · ${BUSINESS.address} · ${BUSINESS.phone} · </span>
     <span>Thank you for your business!</span>
   </div>
 </div>
