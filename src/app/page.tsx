@@ -1,35 +1,25 @@
+// ===========================
+// Root route — renders the SPA shell (App) for hash routing
+// ===========================
+
 "use client";
 
-import { default as Dynamic } from 'next/dynamic';
-import { Component, ReactNode } from 'react';
+import * as NextDynamic from 'next/dynamic';
+import { Suspense } from 'react';
+import { PageLoader } from '@/components/PageLoader';
 
-class ErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { hasError: boolean }> {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
-    }
-    return this.props.children;
-  }
-}
-
-const App = Dynamic(() => import('../App'), { ssr: false });
+// App is a client component with hash routing; load it client-side only
+const App = NextDynamic.default(() => import('@/App'), { 
+  ssr: false, 
+  loading: () => <PageLoader /> 
+});
 
 export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
   return (
-    <ErrorBoundary fallback={<div style={{ padding: '2rem', textAlign: 'center' }}>
-      <h2>Something went wrong</h2>
-      <p>Please refresh the page or try again later.</p>
-      <button onClick={() => window.location.reload()} style={{ marginTop: '1rem', padding: '0.5rem 1rem' }}>
-        Reload Page
-      </button>
-    </div>}>
+    <Suspense fallback={<PageLoader />}>
       <App />
-    </ErrorBoundary>
+    </Suspense>
   );
 }

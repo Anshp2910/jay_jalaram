@@ -1,0 +1,279 @@
+// ===========================
+// Signup Form - Client Component
+// ===========================
+
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Eye, EyeOff, Loader2, AlertCircle, User, Mail, Lock } from "lucide-react";
+
+export default function SignupForm() {
+  const router = useRouter();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const validateEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    if (!name.trim()) {
+      setError("Name is required");
+      return;
+    }
+    if (!email.trim()) {
+      setError("Email address is required");
+      return;
+    }
+    if (!validateEmail(email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+    if (!password) {
+      setError("Password is required");
+      return;
+    }
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Could not create your account. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError("An error occurred. Please try again.");
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="auth-page">
+      <div className="auth-shell">
+        {/* Brand panel */}
+        <aside className="auth-brand" aria-hidden="true">
+          <div className="auth-brand-content">
+            <div className="auth-brand-mark">
+              <span className="brand-monogram">JJ</span>
+            </div>
+            <h2 className="auth-brand-title">
+              Jay Jalaram
+              <span>Rentals</span>
+            </h2>
+            <p className="auth-brand-tagline">
+              Professional dish &amp; bowl rental management for weddings, feasts and celebrations.
+            </p>
+
+            <ul className="auth-features" role="list">
+              <li className="auth-feature">
+                <div className="auth-feature-icon" aria-hidden="true">
+                  <User size={20} />
+                </div>
+                <div className="auth-feature-text">
+                  <strong>Your Account</strong>
+                  <span>Manage customers, orders and settlements in one place</span>
+                </div>
+              </li>
+              <li className="auth-feature">
+                <div className="auth-feature-icon" aria-hidden="true">
+                  <Mail size={20} />
+                </div>
+                <div className="auth-feature-text">
+                  <strong>Email Access</strong>
+                  <span>Sign in with the email address you provide here</span>
+                </div>
+              </li>
+              <li className="auth-feature">
+                <div className="auth-feature-icon" aria-hidden="true">
+                  <Lock size={20} />
+                </div>
+                <div className="auth-feature-text">
+                  <strong>Secure Signup</strong>
+                  <span>Your password is hashed before it leaves the server</span>
+                </div>
+              </li>
+            </ul>
+
+            <div className="auth-brand-foot">
+              <span>Ahmedabad</span>
+              <span className="auth-brand-divider" aria-hidden="true">·</span>
+              <span>Since 1998</span>
+            </div>
+          </div>
+        </aside>
+
+        {/* Sign-up panel */}
+        <section className="auth-panel" aria-labelledby="signup-heading">
+          <div className="auth-logo" aria-hidden="true">
+            <span className="brand-monogram">JJ</span>
+          </div>
+          <h1 id="signup-heading" className="auth-title">Create your account</h1>
+          <p className="auth-subtitle">
+            Register with your name and email to manage rental inventory, orders and settlements.
+          </p>
+
+          {error && (
+            <div className="auth-error" role="alert">
+              <div className="error-icon" aria-hidden="true">
+                <AlertCircle size={16} />
+              </div>
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form className="auth-form" onSubmit={handleSubmit} noValidate>
+            <div className="form-group">
+              <label htmlFor="name" className="form-label">Full name</label>
+              <div className="input-wrapper">
+                <div className="input-icon" aria-hidden="true">
+                  <User size={18} />
+                </div>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  className={`form-input ${error ? "error" : ""}`}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  autoComplete="name"
+                  autoCapitalize="words"
+                  placeholder="Your full name"
+                  aria-invalid={error ? "true" : "false"}
+                  aria-describedby={error ? "name-error" : undefined}
+                  disabled={loading}
+                />
+              </div>
+              {error && (
+                <p id="name-error" className="form-error" role="alert">{error}</p>
+              )}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="email" className="form-label">Email address</label>
+              <div className="input-wrapper">
+                <div className="input-icon" aria-hidden="true">
+                  <Mail size={18} />
+                </div>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  className={`form-input ${error ? "error" : ""}`}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="you@yourbusiness.in"
+                  aria-invalid={error ? "true" : "false"}
+                  aria-describedby={error ? "email-error" : undefined}
+                  disabled={loading}
+                />
+              </div>
+              {error && (
+                <p id="email-error" className="form-error" role="alert">{error}</p>
+              )}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="password" className="form-label">Password</label>
+              <div className="input-wrapper password-wrapper">
+                <div className="input-icon" aria-hidden="true">
+                  <Lock size={18} />
+                </div>
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  className={`form-input ${error ? "error" : ""}`}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete="new-password"
+                  placeholder="At least 8 characters"
+                  aria-invalid={error ? "true" : "false"}
+                  aria-describedby={error ? "password-error" : "password-hint"}
+                  disabled={loading}
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  tabIndex={-1}
+                >
+                  {showPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
+                </button>
+              </div>
+              <p id="password-hint" className="form-hint">
+                Must be at least 8 characters
+              </p>
+              {error && (
+                <p id="password-error" className="form-error" role="alert">{error}</p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-primary auth-submit"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="btn-spinner" size={16} aria-hidden="true" />
+                  <span>Creating account…</span>
+                </>
+              ) : (
+                "Create account"
+              )}
+            </button>
+          </form>
+
+          <p className="auth-hint">
+            Already have an account?{" "}
+            <a href="/login">Sign in</a>
+          </p>
+
+          <footer className="auth-footer">
+            <p>
+              <a href="/legal/privacy">Privacy Policy</a>
+              <span className="footer-divider" aria-hidden="true">·</span>
+              <a href="/legal/terms">Terms of Service</a>
+            </p>
+            <p className="auth-version">Jay Jalaram Rentals v1.0</p>
+          </footer>
+        </section>
+      </div>
+    </div>
+  );
+}
