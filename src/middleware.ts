@@ -88,14 +88,6 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  // Root path "/" always redirects to login (force login page on direct link click)
-  if (pathname === '/') {
-    const loginUrl = new URL('/login', request.url);
-    const redirectResponse = NextResponse.redirect(loginUrl);
-    addSecurityHeaders(redirectResponse);
-    return redirectResponse;
-  }
-
   // Check authentication for protected paths
   const authToken = request.cookies.get('auth_token')?.value;
 
