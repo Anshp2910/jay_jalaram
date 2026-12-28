@@ -64,7 +64,12 @@ export default function Modal({
           </button>
         </div>
         <div className="modal-body">{children}</div>
-        {footer && <div className="modal-footer">{footer}</div>}
+        {footer && (
+          <div className="modal-footer">
+            <div className="modal-footer-note" />
+            <div className="modal-footer-actions">{footer}</div>
+          </div>
+        )}
         {belowFooter}
       </div>
     </div>

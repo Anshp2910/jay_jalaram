@@ -62,7 +62,7 @@ export default function CustomersPage() {
         <div>
           <h1 className="page-title">Customers</h1>
           <p className="page-subtitle">
-            {summaries.length} registered customers · {summaries.filter((c) => c.totalOrders > 0).length} with orders
+            {summaries.length} customers · {summaries.filter((c) => c.totalOrders > 0).length} with active orders
           </p>
         </div>
         <button type="button" className="btn btn-primary" onClick={() => setEditing('new')}>

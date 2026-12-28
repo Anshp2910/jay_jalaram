@@ -144,7 +144,7 @@ export default function SidebarLayout({
         <div className="sidebar-footer">
           <button type="button" className="sidebar-toggle" onClick={toggleCollapse} title="Toggle sidebar">
             {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
-            {!collapsed && <span className="sidebar-toggle-text">Collapse</span>}
+            <span className="sidebar-toggle-text">Collapse</span>
           </button>
           <button
             type="button"
@@ -193,7 +193,7 @@ export default function SidebarLayout({
               {realtimeStatus === "connected" && <Wifi size={13} />}
               {(realtimeStatus === "connecting" || realtimeStatus === "configured") && <Loader2 size={13} className="animate-spin" />}
               {realtimeStatus === "disconnected" && <WifiOff size={13} />}
-              <span className="hide-xs">
+              <span className="hide-onxs">
                 {realtimeStatus === "connected"
                   ? "Live"
                   : realtimeStatus === "connecting" || realtimeStatus === "configured"
@@ -202,7 +202,7 @@ export default function SidebarLayout({
               </span>
             </span>
             {connection === 'offline' && (
-              <span className="connection-pill offline" title="API server unreachable — showing local sample data; changes are disabled">
+              <span className="connection-pill offline hide-onxs" title="API server unreachable — showing local sample data; changes are disabled">
                 <CloudOff size={13} />
                 Offline
               </span>
@@ -220,7 +220,7 @@ export default function SidebarLayout({
               <span className="hide-xs">New Rental</span>
             </button>
             <div className="header-user">
-              <img className="header-avatar" src="/logo.png" alt="Jay Jalaram Rentals admin profile" />
+              <img className="header-avatar" src="/logo.png" alt="Jay Jalaram Rentals admin profile" width="32" height="32" />
               <div className="header-user-info">
                 <span className="header-user-name">Jay Jalaram Admin</span>
                 <span className="header-user-role">Principal Manager</span>

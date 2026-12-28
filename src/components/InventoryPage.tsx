@@ -57,7 +57,7 @@ export default function InventoryPage() {
         <div>
           <h1 className="page-title">Inventory</h1>
           <p className="page-subtitle">
-            {summaries.length} SKUs · {totalDishes} dishes / {totalBowls} bowls · {lowStockCount} low-stock alert{lowStockCount === 1 ? '' : 's'}
+            {summaries.length} SKUs · {totalDishes} dishes and {totalBowls} bowls · {lowStockCount === 1 ? '1' : lowStockCount + ''} low-stock alert{lowStockCount === 1 ? '' : 's'}
           </p>
         </div>
         <button type="button" className="btn btn-primary" onClick={() => setEditing('new')}>

@@ -41,27 +41,25 @@ export default function OrderBillModal({ orderId, onClose }: OrderBillModalProps
       size="lg"
       footer={
         <>
-          <div className="modal-footer-note">
+          <span className="modal-footer-note">
             Balance due: <strong className="tabular-nums">{formatCurrency(order.balanceDue)}</strong>
-          </div>
-          <div className="modal-footer-actions">
-            <button type="button" className="btn btn-secondary" onClick={onClose}>
-              Close
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => {
-                const opened = printInvoice(order);
-                if (!opened) {
-                  toast.error('Pop-up blocked', 'Allow pop-ups for this site to print the bill.');
-                }
-              }}
-            >
-              <Printer size={14} />
-              Print Bill
-            </button>
-          </div>
+          </span>
+          <button type="button" className="btn btn-secondary" onClick={onClose}>
+            Close
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              const opened = printInvoice(order);
+              if (!opened) {
+                toast.error('Pop-up blocked', 'Allow pop-ups for this site to print the bill.');
+              }
+            }}
+          >
+            <Printer size={14} />
+            Print Bill
+          </button>
         </>
       }
     >

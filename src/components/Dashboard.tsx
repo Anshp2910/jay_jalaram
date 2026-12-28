@@ -238,7 +238,7 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
         <div>
           <h1 className="page-title">Executive Dashboard</h1>
           <p className="page-subtitle">
-            Jay Jalaram Rentals · dish &amp; bowl fleet performance · {todayStr}
+            Dish and bowl fleet performance for {todayStr}
           </p>
         </div>
         <div className="page-actions">
@@ -271,10 +271,10 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
             {kpiData.totalRevenue > 0 ? (
               <>
                 <span className="kpi-delta positive">
-                  <ArrowUpRight size={11} />
-                  {recoveryShare}%
+                  <ArrowUpRight size={12} />
+                  {recoveryShare}% recovery
                 </span>
-                <span>from missing / damage recovery</span>
+                <span>from missing or damage charges</span>
               </>
             ) : (
               <>

@@ -226,33 +226,31 @@ export default function OrderTrackingModal({ orderId, onClose, onViewBill }: Ord
       size="lg"
       footer={
         <>
-          <div className="modal-footer-note">
+          <span className="modal-footer-note">
             <span className="text-caption">Status: </span>
-            <span className={`badge badge-${order.status === 'SETTLED' ? 'peacock' : 'gold'}`}>
-              {getStatusLabel(order.status)}
-            </span>
-          </div>
-          <div className="modal-footer-actions">
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => onViewBill(order.id)}>
-              <FileText size={14} />
-              View Bill
+          <span className={`badge badge-${order.status === 'SETTLED' ? 'peacock' : 'gold'}`}>
+            {getStatusLabel(order.status)}
+          </span>
+        </span>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => onViewBill(order.id)}>
+            <FileText size={14} />
+            View Bill
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={onClose}>
+            <X size={14} />
+            Close
+          </button>
+          {order.status !== 'SETTLED' && (
+            <button
+              type="button"
+              className={`btn ${awaitingSettlement ? 'btn-peacock' : 'btn-primary'}`}
+              onClick={runPrimaryAction}
+              disabled={busy}
+            >
+              {awaitingSettlement ? <Wallet size={14} /> : <ArrowRight size={14} />}
+              {busy ? 'Working…' : primaryLabel}
             </button>
-            <button type="button" className="btn btn-secondary" onClick={onClose}>
-              <X size={14} />
-              Close
-            </button>
-            {order.status !== 'SETTLED' && (
-              <button
-                type="button"
-                className={`btn ${awaitingSettlement ? 'btn-peacock' : 'btn-primary'}`}
-                onClick={runPrimaryAction}
-                disabled={busy}
-              >
-                {awaitingSettlement ? <Wallet size={14} /> : <ArrowRight size={14} />}
-                {busy ? 'Working…' : primaryLabel}
-              </button>
-            )}
-          </div>
+          )}
         </>
       }
       belowFooter={

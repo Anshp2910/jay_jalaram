@@ -63,7 +63,7 @@ export default function OrdersPage({ onTrackOrder, onViewBill }: OrdersPageProps
         <div>
           <h1 className="page-title">Order Tracking</h1>
           <p className="page-subtitle">
-            {orderList.length} total orders · track dispatches, inspect returns, settle balances
+            {orderList.length} orders · track dispatches, inspect returns and collect balances
           </p>
         </div>
       </div>

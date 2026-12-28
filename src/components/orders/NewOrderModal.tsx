@@ -233,9 +233,9 @@ export default function NewOrderModal({ onClose }: NewOrderModalProps) {
       footer={
         <>
           <div className="modal-footer-note">
-            {lines.length > 0
+            <span className="text-caption">{lines.length > 0
               ? `${lineDetails.reduce((sum, l) => sum + l.line.dishQty + l.line.bowlQty, 0)} pcs · ${lines.length} item type${lines.length > 1 ? 's' : ''} · ${days} day${days > 1 ? 's' : ''}`
-              : 'No items selected yet'}
+              : 'No items selected yet'}</span>
           </div>
           <div className="modal-footer-actions">
             <button type="button" className="btn btn-secondary" onClick={onClose}>
@@ -272,23 +272,23 @@ export default function NewOrderModal({ onClose }: NewOrderModalProps) {
             {errors.orderNo && <span className="form-error">{errors.orderNo}</span>}
           </div>
 
-          <div className="form-group">
+                    <div className="form-group">
             <div className="form-label-row">
               <span className="form-label">Customer</span>
               <button
                 type="button"
-                className="link-button"
+                className="btn btn-ghost btn-sm"
                 onClick={() => {
                   setCustomerMode(customerMode === 'existing' ? 'new' : 'existing');
                   setErrors({});
                 }}
               >
                 <UserPlus size={13} />
-                {customerMode === 'existing' ? 'New customer' : 'Pick existing'}
+                {customerMode === 'existing' ? 'Add new customer' : 'Use existing customer'}
               </button>
             </div>
 
-            {customerMode === 'existing' ? (
+                        {customerMode === 'existing' ? (
               <>
                 {selectedCustomer ? (
                   <div className="selected-customer">
@@ -297,7 +297,7 @@ export default function NewOrderModal({ onClose }: NewOrderModalProps) {
                     </div>
                     <div className="selected-customer-body">
                       <div className="selected-customer-name">{selectedCustomer.name}</div>
-                      <a href={`tel:${selectedCustomer.phone}`} className="customer-phone-link" style={{ fontSize: 12 }}>
+                      <a href={`tel:${selectedCustomer.phone}`} className="customer-phone-link">
                         {formatPhone(selectedCustomer.phone)}
                       </a>
                       <div className="selected-customer-address">{selectedCustomer.address || 'No address on file'}</div>
@@ -403,7 +403,7 @@ export default function NewOrderModal({ onClose }: NewOrderModalProps) {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div className="form-group-row">
+            <div className="form-group-row">
             <div className="form-group">
               <label className="form-label" htmlFor="orderDate">Order Date</label>
               <input
@@ -487,7 +487,7 @@ export default function NewOrderModal({ onClose }: NewOrderModalProps) {
               <span className="inventory-item-code">{item.code}</span>
               <div className="order-item-info">
                 <div className="order-item-name">{item.name}</div>
-                <div className="order-item-code">{item.code} · D:{item.dishQty} B:{item.bowlQty}</div>
+                <div className="order-item-code text-caption">{item.code} · D:{item.dishQty} B:{item.bowlQty}</div>
               </div>
               <span
                 className="text-right tabular-nums order-item-stock"
