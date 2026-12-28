@@ -564,10 +564,21 @@ export function getDashboardKPIs(): DashboardKPIs {
   let itemsAvailable = 0;
   let lowStockCount = 0;
   for (const inv of state.inventory) {
-    const outDish = inv.dishQty - inv.dishQty;
-    const outBowl = inv.bowlQty - inv.bowlQty;
+    // Calculate items out on rent by checking orders that have this inventory item
+    let outDish = 0;
+    let outBowl = 0;
+    for (const order of state.orders) {
+      if (!['BOOKED', 'OUT_FOR_DELIVERY', 'RETURN_INSPECTION', 'OVERDUE'].includes(order.status)) continue;
+      for (const orderItem of order.items) {
+        if (orderItem.inventoryId === inv.id) {
+          outDish += orderItem.rentedDishQty;
+          outBowl += orderItem.rentedBowlQty;
+        }
+      }
+    }
     itemsOut += outDish + outBowl;
-    itemsAvailable += inv.dishQty + inv.bowlQty;
+    // Available = total stock - out on rent
+    itemsAvailable += inv.dishQty - outDish + inv.bowlQty - outBowl;
     if (inv.dishQty < Math.max(20, inv.dishQty * 0.2) || inv.bowlQty < Math.max(20, inv.bowlQty * 0.2)) lowStockCount += 1;
   }
   return {
