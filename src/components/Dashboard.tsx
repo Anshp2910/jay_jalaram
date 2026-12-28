@@ -79,12 +79,12 @@ const STATUS_ORDER: OrderStatus[] = [
 ];
 
 const STATUS_COLORS: Record<OrderStatus, string> = {
-  BOOKED: '#f59e0b',
+  BOOKED: 'var(--jjm-warning)',
   OUT_FOR_DELIVERY: '#c2410c',
-  RETURN_INSPECTION: '#f97316',
-  RETURNED_UNPAID: '#b91c1c',
-  OVERDUE: '#7f1d1d',
-  SETTLED: '#0f766e',
+  RETURN_INSPECTION: 'var(--jjm-warning)',
+  RETURNED_UNPAID: 'var(--jjm-danger)',
+  OVERDUE: 'var(--jjm-danger)',
+  SETTLED: 'var(--jjm-teal)',
 };
 
 interface TooltipRow {
@@ -465,7 +465,7 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                           <stop offset="95%" stopColor="var(--jjm-amber-500)" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--jjm-gray-100)" vertical={false} />
                       <XAxis
                         dataKey="month"
                         tick={{ fontSize: 11, fill: 'var(--jjm-slate-500)' }}
@@ -492,7 +492,7 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                         fillOpacity={1}
                         fill="url(#dashBaseFill)"
                         strokeWidth={2}
-                        activeDot={{ r: 4, strokeWidth: 2, stroke: '#FFFFFF' }}
+                        activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--jjm-white)' }}
                       />
                       <Area
                         type="monotone"
@@ -502,7 +502,7 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                         fillOpacity={1}
                         fill="url(#dashRecoveryFill)"
                         strokeWidth={2}
-                        activeDot={{ r: 4, strokeWidth: 2, stroke: '#FFFFFF' }}
+                        activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--jjm-white)' }}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -633,7 +633,7 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            background: '#FFFFFF',
+                            background: 'var(--jjm-white)',
                             border: '1px solid var(--jjm-border)',
                             borderRadius: 9,
                             boxShadow: '0 12px 28px -10px rgba(15, 23, 42, 0.18)',
