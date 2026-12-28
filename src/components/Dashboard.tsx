@@ -4,7 +4,8 @@
 
 "use client";
 
-import { useMemo } from 'react';
+import { useMemo, useRef, useEffect, useState } from 'react';
+import { gsap } from 'gsap';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -219,6 +220,17 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
   const lowStockCount = kpiData.lowStockCount;
 
   const todayStr = useMemo(() => formatToday(), []);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (hasAnimated) return;
+    const kpiValues = document.querySelectorAll('.kpi-value');
+    kpiValues.forEach(el => {
+      const current = parseFloat(el.textContent.replace(/[^\\d.-]/g, '')) || 0;
+      gsap.to(el, { duration: 1.5, ease: 'power2.out', value: current });
+    });
+    setHasAnimated(true);
+  }, []);
 
   return (
     <div className="workspace-content">
@@ -409,11 +421,11 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
               <div className="panel-head-actions">
                 <div className="chart-legend">
                   <div className="chart-legend-item">
-                    <div className="chart-legend-dot" style={{ background: '#C2410C' }} />
+                    <div className="chart-legend-dot" style={{ background: 'var(--jjm-primary)' }} />
                     Base rentals
                   </div>
                   <div className="chart-legend-item">
-                    <div className="chart-legend-dot" style={{ background: '#D97706' }} />
+                    <div className="chart-legend-dot" style={{ background: 'var(--jjm-amber-500)' }} />
                     Missing / damage
                   </div>
                 </div>
@@ -445,24 +457,24 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                     <AreaChart data={revenueData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                       <defs>
                         <linearGradient id="dashBaseFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#C2410C" stopOpacity={0.26} />
-                          <stop offset="95%" stopColor="#C2410C" stopOpacity={0} />
+                          <stop offset="5%" stopColor="var(--jjm-primary)" stopOpacity={0.26} />
+                          <stop offset="95%" stopColor="var(--jjm-primary)" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="dashRecoveryFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#D97706" stopOpacity={0.24} />
-                          <stop offset="95%" stopColor="#D97706" stopOpacity={0} />
+                          <stop offset="5%" stopColor="var(--jjm-amber-500)" stopOpacity={0.24} />
+                          <stop offset="95%" stopColor="var(--jjm-amber-500)" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                       <XAxis
                         dataKey="month"
-                        tick={{ fontSize: 11, fill: '#64748B' }}
+                        tick={{ fontSize: 11, fill: 'var(--jjm-slate-500)' }}
                         axisLine={false}
                         tickLine={false}
                         tickMargin={10}
                       />
                       <YAxis
-                        tick={{ fontSize: 11, fill: '#64748B' }}
+                        tick={{ fontSize: 11, fill: 'var(--jjm-slate-500)' }}
                         axisLine={false}
                         tickLine={false}
                         width={48}
@@ -470,13 +482,13 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                       />
                       <Tooltip
                         content={<RevenueTooltip />}
-                        cursor={{ stroke: '#CBD5E1', strokeWidth: 1, strokeDasharray: '3 3' }}
+                        cursor={{ stroke: 'var(--jjm-gray-100)', strokeWidth: 1, strokeDasharray: '3 3' }}
                       />
                       <Area
                         type="monotone"
                         dataKey="BaseRentals"
                         name="Base rentals"
-                        stroke="#C2410C"
+                        stroke="var(--jjm-primary)"
                         fillOpacity={1}
                         fill="url(#dashBaseFill)"
                         strokeWidth={2}
@@ -486,7 +498,7 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                         type="monotone"
                         dataKey="MissingDamage"
                         name="Missing / damage"
-                        stroke="#D97706"
+                        stroke="var(--jjm-amber-500)"
                         fillOpacity={1}
                         fill="url(#dashRecoveryFill)"
                         strokeWidth={2}
@@ -627,7 +639,7 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                             boxShadow: '0 12px 28px -10px rgba(15, 23, 42, 0.18)',
                             fontSize: 12,
                           }}
-                          itemStyle={{ color: '#0f172a' }}
+                          itemStyle={{ color: 'var(--jjm-gray-900)' }}
                         />
                       </PieChart>
                     </ResponsiveContainer>

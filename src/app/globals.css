@@ -5,10 +5,14 @@
    2. Design system        (layout, cards, tables, forms, charts, drawers…)
    3. Auth pages           (sign-in / sign-up panels)
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 /* ==========================================================================
    0. CSS Reset & Global Base
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -32,6 +36,8 @@ body {
 /* ==========================================================================
    1. Design tokens
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 :root {
    /* --- Typography --- */
@@ -222,6 +228,8 @@ input[type="number"] {
 /* ==========================================================================
    2. Design system — Component Layer
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 /* Jaali lattice watermark — sidebar and sign-in panel only, 3% strength. */
 .jaali {
@@ -1250,6 +1258,8 @@ btn-tertiary:hover:not(:disabled) {
 /* ==========================================================================
    UI Polish Fixes
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 /* Modal improvements */
 .modal-overlay {
@@ -1439,6 +1449,8 @@ input[type="number"]::-webkit-inner-spin-button {
 /* ==========================================================================
    3. Auth pages (sign-in / sign-up panels)
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 .auth-page {
   min-height: 100vh;
@@ -1676,6 +1688,8 @@ input[type="number"]::-webkit-inner-spin-button {
 /* ==========================================================================
    4. Component-Specific Styles
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 /* --- Modals --- */
 .modal-overlay {
@@ -2743,6 +2757,8 @@ qty-btn:hover:not(:disabled) {
 /* ==========================================================================
    Legal Pages & Auth Improvements
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 /* --- Legal Pages --- */
 .legal-page {
@@ -3743,6 +3759,8 @@ qty-btn:hover:not(:disabled) {
    5. Professional UI layer
    Slate canvas · hairline borders · layered elevation · tabular data
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 body {
   letter-spacing: -0.006em;
@@ -5047,6 +5065,8 @@ p { text-wrap: pretty; }
 /* ==========================================================================
    6. Auth / Login Screen — Flagship SaaS redesign
    ========================================================================== */
+ 
+@import './theme/tokens.css';
 
 .auth-page {
   min-height: 100vh;
