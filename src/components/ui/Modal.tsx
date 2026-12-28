@@ -56,10 +56,10 @@ export default function Modal({
       >
         <div className="modal-header">
           <div className="modal-title-wrap">
-            <h2 className="modal-title">{title}</h2>
+            <h2 className="modal-title" id="{title}">{title}</h2>
             {titleExtra}
           </div>
-          <button type="button" className="modal-close" onClick={onClose} aria-label="Close dialog">
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close dialog" aria-labelledby="{title}">
             <X size={18} />
           </button>
         </div>

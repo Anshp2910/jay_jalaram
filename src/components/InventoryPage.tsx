@@ -256,7 +256,7 @@ export default function InventoryPage() {
                             onClick={() => setDeleteTarget(item)}
                             title="Delete item"
                             aria-label={`Delete ${item.name}`}
-                            style={{ color: 'var(--badge-kumkum)' }}
+                            style={{ color: 'var(--badge-kumkum)', fontWeight: 600 }}
                           >
                             <Trash2 size={14} />
                           </button>

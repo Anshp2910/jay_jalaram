@@ -419,16 +419,16 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
                 <p className="chart-card-sub">Base rental income and recovery over the last 6 months</p>
               </div>
               <div className="panel-head-actions">
-                <div className="chart-legend">
-                  <div className="chart-legend-item">
-                    <div className="chart-legend-dot" style={{ background: 'var(--jjm-primary)' }} />
-                    Base rentals
+                                  <div className="chart-legend">
+                    <div className="chart-legend-item">
+                      <div className="chart-legend-dot" style={{ background: 'var(--brand-primary)' }} />
+                      Base rentals
+                    </div>
+                    <div className="chart-legend-item">
+                      <div className="chart-legend-dot" style={{ background: 'var(--jjm-warning)' }} />
+                      Missing / damage
+                    </div>
                   </div>
-                  <div className="chart-legend-item">
-                    <div className="chart-legend-dot" style={{ background: 'var(--jjm-amber-500)' }} />
-                    Missing / damage
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -520,11 +520,11 @@ export default function Dashboard({ onTrackOrder, onViewBill, onNewOrder }: Dash
               </div>
               <div className="util-legend">
                 <span className="util-legend-item">
-                  <span className="util-legend-swatch util-sku-avail" />
+                  <span className="util-legend-swatch util-sku-avail" style={{ background: 'var(--jjm-gray-200)' }} />
                   Available
                 </span>
                 <span className="util-legend-item">
-                  <span className="util-legend-swatch util-sku-out" />
+                  <span className="util-legend-swatch util-sku-out" style={{ background: 'var(--brand-primary)' }} />
                   On rent
                 </span>
               </div>

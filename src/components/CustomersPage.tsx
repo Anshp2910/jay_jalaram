@@ -16,6 +16,7 @@ import {
   Users,
   Search,
 } from 'lucide-react';
+import { useCallback } from 'react';
 import { formatCurrency, formatDate, formatPhone, getInitials, isValidPhone } from '../lib/utils';
 import { getStatusLabel, getStatusBadgeVariant } from '../lib/status';
 import {
@@ -40,6 +41,8 @@ export default function CustomersPage() {
   const [editing, setEditing] = useState<Customer | 'new' | null>(null);
   const [drawerCustomerId, setDrawerCustomerId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<CustomerSummary | null>(null);
+
+  const handleAddCustomer = useCallback(() => setEditing('new'), []);
 
   const filtered = useMemo(() => {
     if (!search.trim()) return summaries;
@@ -91,6 +94,10 @@ export default function CustomersPage() {
             <p className="empty-state-text">
               {search ? 'Try a different search term.' : 'Add your first customer to get started.'}
             </p>
+            <button type="button" className="empty-state-action" onClick={handleAddCustomer}>
+              <Plus size={14} />
+              Add Customer
+            </button>
           </div>
         ) : (
           <div className="table-wrapper">
@@ -137,22 +144,21 @@ export default function CustomersPage() {
                       </span>
                     </td>
                     <td>
-                      <span className="badge badge-outline" style={{ fontWeight: 600 }}>
+                      <span className="badge badge-outline badge-success" style={{ fontWeight: 600 }}>
                         {customer.totalOrders}
                       </span>
                     </td>
                     <td className="text-right tabular-nums">
                       <span style={{ fontWeight: 600 }}>{formatCurrency(customer.totalBusinessValue)}</span>
                     </td>
-                    <td className="text-right tabular-nums">
+                                        <td className="text-right tabular-nums">
                       {customer.pendingDues > 0 ? (
                         <span style={{ color: 'var(--badge-kumkum)', fontWeight: 600 }}>
                           {formatCurrency(customer.pendingDues)}
                         </span>
                       ) : (
-                        <span style={{ color: 'var(--badge-peacock)', fontWeight: 500 }}>Settled</span>
-                      )}
-                    </td>
+                        <span style={{ color: 'var(--badge-success)', fontWeight: 600 }}>Settled</span>
+                      )}</td>
                     <td className="text-center">
                       <div className="table-actions">
                         <button
@@ -397,11 +403,16 @@ function CustomerDrawer({
           <div className="drawer-meta-stats">
             <span>Orders: <strong>{summary.totalOrders}</strong></span>
             <span>Business: <strong className="tabular-nums">{formatCurrency(summary.totalBusinessValue)}</strong></span>
-            {summary.pendingDues > 0 && (
+                                {summary.pendingDues > 0 && (
               <span style={{ color: 'var(--badge-kumkum)' }}>
                 Pending: <strong className="tabular-nums">{formatCurrency(summary.pendingDues)}</strong>
               </span>
             )}
+                    {!summary.pendingDues && summary.totalOrders > 0 && (
+                      <span style={{ color: 'var(--badge-success)' }}>
+                        Settled: <strong className="tabular-nums">{formatCurrency(summary.totalBusinessValue)}</strong>
+                      </span>
+                    )}
           </div>
         </div>
 
@@ -429,8 +440,13 @@ function CustomerDrawer({
                       <div key={item.inventoryId} className="history-item-row">
                         {item.inventoryCode}: {item.rentedDishQty} dishes, {item.rentedBowlQty} bowls
                         {(item.missingDishQty > 0 || item.missingBowlQty > 0) && (
-                          <span className="badge badge-kumkum" style={{ marginLeft: 4, fontSize: 9, padding: '1px 4px' }}>
+                          <span className="badge badge-kumkum" style={{ marginLeft: 4, fontSize: 9, padding: '1px 4px', fontWeight: 600 }}>
                             {item.missingDishQty}D, {item.missingBowlQty}B missing
+                          </span>
+                        )}
+                        {item.missingDishQty > 0 && (
+                          <span className="badge badge-success" style={{ marginLeft: 4, fontSize: 9, padding: '1px 4px' }}>
+                            {item.missingDishQty}D recovered
                           </span>
                         )}
                       </div>
@@ -454,7 +470,7 @@ function CustomerDrawer({
                         Balance due {formatCurrency(order.balanceDue)}
                       </span>
                     ) : (
-                      <span className="tabular-nums" style={{ fontSize: 12, color: 'var(--badge-peacock)' }}>
+                      <span className="tabular-nums" style={{ fontSize: 12, color: 'var(--badge-success)' }}>
                         Fully settled
                       </span>
                     )}
